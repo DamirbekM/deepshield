@@ -1,0 +1,30 @@
+{
+  "face_detector": {
+    "file": "face_yunet_2023mar.onnx",
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "version": "yunet-2023mar",
+    "source": "Wu et al. 2023, YuNet (OpenCV Zoo), MIT"
+  },
+  "spatial": {
+    "file": "spatial_meso4.onnx",
+    "sha256": "a52a677f4207c2c0edbd7c33167c7f017fb4e62bf04994e3b9ef70ee5146a1f9",
+    "version": "meso4-df-v0",
+    "input": {
+      "name": "face",
+      "size": 256,
+      "range": "rgb_0_1"
+    },
+    "source": "Afchar et al. 2018, MesoNet, Apache-2.0"
+  },
+  "acoustic": {
+    "file": "acoustic_aasist.onnx",
+    "sha256": "9283214498abd61805d28172f6fd51015880cff201bd706e2f3d2db9d2d70ab7",
+    "version": "aasist-la19-v0",
+    "input": {
+      "name": "waveform",
+      "sample_rate": 16000,
+      "samples": 64600
+    },
+    "source": "Jung et al. 2022, AASIST, MIT"
+  }
+}

@@ -1,0 +1,35 @@
+# LaTeX build output
+thesis/build/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Data and models: never commit raw survey answers, media or weights
+data/raw/
+data/interim/
+*.csv
+*.mp4
+*.wav
+*.pt
+*.ckpt
+*.onnx
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Small pretrained ONNX models used by the prototype are versioned (hashes in models/manifest.json)
+!models/*.onnx
+
+# Service runtime data: jobs, encrypted media, audit log, keys
+var/
+*.egg-info/

@@ -1,0 +1,29 @@
+[project]
+name = "deepshield"
+version = "0.1.0"
+description = "AI forensic agent for deepfake-resistant multi-factor authentication"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "onnxruntime>=1.17",
+    "opencv-python-headless>=4.8",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "python-multipart>=0.0.9",
+    "cryptography>=42",
+    "pyjwt>=2.8",
+]
+
+[project.scripts]
+deepshield = "deepshield.cli:main"
+
+[project.optional-dependencies]
+analysis = ["pandas", "scipy", "statsmodels"]
+dev = ["pytest", "httpx"]
+export = ["torch>=2.2", "h5py", "onnx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
