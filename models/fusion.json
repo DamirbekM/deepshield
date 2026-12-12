@@ -1,0 +1,331 @@
+{
+  "calibrated": true,
+  "tau1": 0.27465010814324864,
+  "tau2": 0.9483192889668113,
+  "subsets": {
+    "spatial": {
+      "weights": {
+        "spatial": 0.4815966764364245
+      },
+      "tau": -2.2326993489487195
+    },
+    "acoustic": {
+      "weights": {
+        "acoustic": 0.4567747201873763
+      },
+      "tau": -1.656290507797928
+    },
+    "sync": {
+      "weights": {
+        "sync": 1.0034874254621375
+      },
+      "tau": 0.0037616486938940835
+    },
+    "spatial+acoustic": {
+      "weights": {
+        "spatial": 0.4813976866508624,
+        "acoustic": 0.5193553422944027
+      },
+      "tau": -2.930497402805906
+    },
+    "spatial+sync": {
+      "weights": {
+        "spatial": 0.4816053016767887,
+        "sync": 0.8200431360408351
+      },
+      "tau": -1.3220407160936414
+    },
+    "acoustic+sync": {
+      "weights": {
+        "acoustic": 0.45369011115910723,
+        "sync": 0.41470946808173065
+      },
+      "tau": -1.198971181342732
+    },
+    "spatial+acoustic+sync": {
+      "weights": {
+        "spatial": 0.48088210319984315,
+        "acoustic": 0.51701038890074,
+        "sync": 0.18761901143471482
+      },
+      "tau": -2.717722784206844
+    }
+  },
+  "sync_head": {
+    "bias": 1.2504611230646727,
+    "w_confidence": -2.3192295194728088,
+    "w_abs_offset_s": 1.0807387962408728
+  },
+  "meta": {
+    "fit": "LAV-DF dev, 1000 clips",
+    "pooling": {
+      "spatial": "top25",
+      "acoustic": "top25"
+    },
+    "results": {
+      "lavdf_test": {
+        "clips": 1400,
+        "complete": 1400,
+        "subsets": {
+          "spatial": {
+            "auc": 0.9424462585034014,
+            "eer": 0.12571428571428572
+          },
+          "acoustic": {
+            "auc": 0.8668816326530612,
+            "eer": 0.22857142857142856
+          },
+          "sync": {
+            "auc": 0.5550176870748299,
+            "eer": 0.4714285714285714
+          },
+          "spatial+acoustic": {
+            "auc": 0.9770013605442177,
+            "eer": 0.06857142857142857
+          },
+          "spatial+sync": {
+            "auc": 0.9424353741496598,
+            "eer": 0.12857142857142856
+          },
+          "acoustic+sync": {
+            "auc": 0.8667755102040816,
+            "eer": 0.22857142857142856
+          },
+          "spatial+acoustic+sync": {
+            "auc": 0.9770367346938775,
+            "eer": 0.06857142857142857
+          }
+        },
+        "h5": {
+          "best_single": "spatial",
+          "delta_auc": 0.03459047619047617,
+          "ci95": [
+            0.02387642452488537,
+            0.046321055290948314
+          ],
+          "p_one_sided": 0.0
+        },
+        "by_category_auc": {
+          "audio_fake": {
+            "spatial": 0.9101632653061225,
+            "acoustic": 0.9893714285714286,
+            "sync": 0.605134693877551,
+            "spatial+acoustic+sync": 0.9897469387755102
+          },
+          "both_fake": {
+            "spatial": 0.9681142857142857,
+            "acoustic": 0.9905224489795919,
+            "sync": 0.5531918367346939,
+            "spatial+acoustic+sync": 0.9965795918367347
+          },
+          "video_fake": {
+            "spatial": 0.9490612244897959,
+            "acoustic": 0.6207510204081632,
+            "sync": 0.5067265306122449,
+            "spatial+acoustic+sync": 0.9447836734693877
+          }
+        },
+        "decisions": {
+          "real": {
+            "accept": 0.7771428571428571,
+            "step_up": 0.19142857142857142,
+            "block": 0.03142857142857143
+          },
+          "audio_fake": {
+            "step_up": 0.06571428571428571,
+            "block": 0.9342857142857143
+          },
+          "both_fake": {
+            "block": 0.9914285714285714,
+            "step_up": 0.008571428571428572
+          },
+          "video_fake": {
+            "step_up": 0.44,
+            "block": 0.5171428571428571,
+            "accept": 0.04285714285714286
+          }
+        },
+        "apcer_tau1": 0.014285714285714285,
+        "bpcer_tau2": 0.03142857142857143,
+        "genuine_step_up": 0.19142857142857142
+      },
+      "fakeavceleb_cross": {
+        "clips": 1000,
+        "complete": 997,
+        "subsets": {
+          "spatial": {
+            "auc": 0.5727159976805618,
+            "eer": 0.46220711723900954
+          },
+          "acoustic": {
+            "auc": 0.831497111440414,
+            "eer": 0.24080278332581662
+          },
+          "sync": {
+            "auc": 0.5673469278182248,
+            "eer": 0.45284345939909365
+          },
+          "spatial+acoustic": {
+            "auc": 0.7338417842492967,
+            "eer": 0.32575220668771343
+          },
+          "spatial+sync": {
+            "auc": 0.5766032042608938,
+            "eer": 0.4608702188432876
+          },
+          "acoustic+sync": {
+            "auc": 0.8327024676245087,
+            "eer": 0.24882954277001051
+          },
+          "spatial+acoustic+sync": {
+            "auc": 0.7341102377424135,
+            "eer": 0.32508375748985247
+          }
+        },
+        "h5": {
+          "best_single": "acoustic",
+          "delta_auc": -0.09738687369800059,
+          "ci95": [
+            -0.13205563755862845,
+            -0.06313163672393683
+          ],
+          "p_one_sided": 1.0
+        },
+        "by_category_auc": {
+          "audio_fake": {
+            "spatial": 0.45706520862566735,
+            "acoustic": 0.9780729343075112,
+            "sync": 0.6322075450395961,
+            "spatial+acoustic+sync": 0.7468347284721214
+          },
+          "both_fake": {
+            "spatial": 0.6661344171868195,
+            "acoustic": 0.9752423348010516,
+            "sync": 0.5240883211561104,
+            "spatial+acoustic+sync": 0.851937871969807
+          },
+          "video_fake": {
+            "spatial": 0.594859437751004,
+            "acoustic": 0.5423373493975904,
+            "sync": 0.5458313253012048,
+            "spatial+acoustic+sync": 0.6040803212851406
+          }
+        },
+        "decisions": {
+          "both_fake": {
+            "accept": 0.52,
+            "step_up": 0.364,
+            "block": 0.116
+          },
+          "video_fake": {
+            "accept": 0.896,
+            "step_up": 0.084,
+            "block": 0.02
+          },
+          "audio_fake": {
+            "accept": 0.76,
+            "step_up": 0.204,
+            "block": 0.036
+          },
+          "real": {
+            "accept": 0.976,
+            "step_up": 0.024
+          }
+        },
+        "apcer_tau1": 0.7253333333333334,
+        "bpcer_tau2": 0.0,
+        "genuine_step_up": 0.024
+      },
+      "fakeavceleb_within": {
+        "clips": 300,
+        "complete": 298,
+        "subsets": {
+          "spatial": {
+            "auc": 0.5506455115830116,
+            "eer": 0.4439551158301158
+          },
+          "acoustic": {
+            "auc": 0.8443231177606177,
+            "eer": 0.22870415057915058
+          },
+          "sync": {
+            "auc": 0.592151303088803,
+            "eer": 0.4327340733590734
+          },
+          "spatial+acoustic": {
+            "auc": 0.8498733108108109,
+            "eer": 0.22870415057915058
+          },
+          "spatial+sync": {
+            "auc": 0.5966155888030888,
+            "eer": 0.4282697876447876
+          },
+          "acoustic+sync": {
+            "auc": 0.8469775579150579,
+            "eer": 0.2421573359073359
+          },
+          "spatial+acoustic+sync": {
+            "auc": 0.8521657818532818,
+            "eer": 0.2556105212355212
+          }
+        },
+        "h5": {
+          "best_single": "acoustic",
+          "delta_auc": 0.007842664092664098,
+          "ci95": [
+            -0.012395797331858643,
+            0.029081704618016204
+          ],
+          "p_one_sided": 0.2265
+        },
+        "by_category_auc": {
+          "audio_fake": {
+            "spatial": 0.4535244704163623,
+            "acoustic": 0.9807341124908693,
+            "sync": 0.6357742878013148,
+            "spatial+acoustic+sync": 0.9748904309715121
+          },
+          "both_fake": {
+            "spatial": 0.6286486486486487,
+            "acoustic": 0.9947747747747748,
+            "sync": 0.5672072072072072,
+            "spatial+acoustic+sync": 0.9918918918918919
+          },
+          "video_fake": {
+            "spatial": 0.5684684684684684,
+            "acoustic": 0.5592792792792792,
+            "sync": 0.5740540540540541,
+            "spatial+acoustic+sync": 0.5913513513513513
+          }
+        },
+        "decisions": {
+          "both_fake": {
+            "block": 0.6666666666666666,
+            "step_up": 0.3333333333333333
+          },
+          "video_fake": {
+            "step_up": 0.9733333333333334,
+            "block": 0.013333333333333334,
+            "accept": 0.013333333333333334
+          },
+          "audio_fake": {
+            "step_up": 0.38666666666666666,
+            "block": 0.6133333333333333
+          },
+          "real": {
+            "step_up": 0.96,
+            "accept": 0.04
+          }
+        },
+        "apcer_tau1": 0.0044444444444444444,
+        "bpcer_tau2": 0.0,
+        "genuine_step_up": 0.96
+      }
+    },
+    "budgets": {
+      "max_false_block": 0.01,
+      "max_false_accept": 0.01
+    },
+    "dry_run": false
+  }
+}

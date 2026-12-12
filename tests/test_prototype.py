@@ -180,15 +180,15 @@ def test_models_pass_integrity_check_and_run():
     reg = ModelRegistry(REPO / "models")
     sp, ac = reg.get("spatial"), reg.get("acoustic")
     assert sp is not None and ac is not None
-    assert sp.run(np.zeros((1, 3, 256, 256), np.float32)).shape == (1, 1)
+    assert sp.run(np.zeros((1, 3, sp.spec["input"]["size"], sp.spec["input"]["size"]), np.float32)).shape == (1, 1)
     assert ac.run(np.zeros((1, 64600), np.float32)).shape == (1, 1)
 
 
 def test_tampered_model_is_refused(tmp_path):
     from deepshield.models import ModelIntegrityError, ModelRegistry
-    for f in ("manifest.json", "spatial_meso4.onnx"):
+    for f in ("manifest.json", "spatial_effnet.onnx"):
         shutil.copy(REPO / "models" / f, tmp_path / f)
-    with open(tmp_path / "spatial_meso4.onnx", "ab") as f:
+    with open(tmp_path / "spatial_effnet.onnx", "ab") as f:
         f.write(b"\0")
     with pytest.raises(ModelIntegrityError):
         ModelRegistry(tmp_path).get("spatial")

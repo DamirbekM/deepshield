@@ -6,25 +6,83 @@
     "source": "Wu et al. 2023, YuNet (OpenCV Zoo), MIT"
   },
   "spatial": {
-    "file": "spatial_meso4.onnx",
-    "sha256": "a52a677f4207c2c0edbd7c33167c7f017fb4e62bf04994e3b9ef70ee5146a1f9",
-    "version": "meso4-df-v0",
+    "file": "spatial_effnet.onnx",
+    "sha256": "cb7ea659ca54af280ec4c4ec103d5204cf44de4d180d8a0e2369f2f8ef203cce",
+    "version": "efficientnet_b0-dfdc+lavdf-v1",
     "input": {
       "name": "face",
-      "size": 256,
-      "range": "rgb_0_1"
+      "size": 224,
+      "range": "rgb_0_1",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
     },
-    "source": "Afchar et al. 2018, MesoNet, Apache-2.0"
+    "pooling": "top25",
+    "source": "timm efficientnet_b0 (ImageNet) fine-tuned on dfdc, lavdf in 01_spatial_efficientnet.ipynb",
+    "validation": {
+      "epoch": 6,
+      "loss": 0.02446810144228921,
+      "lavdf_crop_auc": 0.9536006299378645,
+      "clip_auc": 0.9803060394114708,
+      "clip_eer": 0.07197852804881559
+    }
   },
   "acoustic": {
-    "file": "acoustic_aasist.onnx",
-    "sha256": "9283214498abd61805d28172f6fd51015880cff201bd706e2f3d2db9d2d70ab7",
-    "version": "aasist-la19-v0",
+    "file": "acoustic_aasist_ft.onnx",
+    "sha256": "2de9e3999403b98d39508f1eb4b70b854c4bbdf78c1e88d30502d808ce364b26",
+    "version": "aasist-la19-lavdf-chaug-v1",
     "input": {
       "name": "waveform",
       "sample_rate": 16000,
       "samples": 64600
     },
-    "source": "Jung et al. 2022, AASIST, MIT"
+    "pooling": "top25",
+    "source": "AASIST (Jung et al. 2022) fine-tuned with channel augmentation in 02_acoustic_aasist.ipynb",
+    "eer_percent": {
+      "asvspoof_eval/clean": {
+        "pretrained": 0.816,
+        "fine_tuned": 3.998
+      },
+      "asvspoof_eval/telephone": {
+        "pretrained": 3.14,
+        "fine_tuned": 8.813
+      },
+      "asvspoof_eval/lowpass4k": {
+        "pretrained": 0.83,
+        "fine_tuned": 4.025
+      },
+      "asvspoof_eval/noise15db": {
+        "pretrained": 6.148,
+        "fine_tuned": 10.617
+      },
+      "lavdf_dev/clean": {
+        "pretrained": 45.485,
+        "fine_tuned": 2.758
+      },
+      "lavdf_dev/telephone": {
+        "pretrained": 52.323,
+        "fine_tuned": 6.196
+      },
+      "lavdf_dev/lowpass4k": {
+        "pretrained": 47.147,
+        "fine_tuned": 3.06
+      },
+      "lavdf_dev/noise15db": {
+        "pretrained": 47.904,
+        "fine_tuned": 4.081
+      }
+    }
+  },
+  "fusion": {
+    "file": "fusion.json",
+    "sha256": "ec5882dae62b11e5cc5e9dc9161a5989b5cbb01ffecda4c2e270ab9a02359d7e",
+    "version": "fusion-lavdf-v1"
   }
 }
