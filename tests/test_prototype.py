@@ -281,3 +281,14 @@ def test_fusion_weights_are_never_negative():
     assert w[0] > 0 and w[1] == 0.0
     m = fit_fusion([{"spatial": a, "acoustic": b, "sync": None} for a, b in zip(good, inverted)], list(y))
     assert all(v >= 0 for sub in m.subsets.values() for v in sub.weights.values())
+
+
+def test_cli_summary_is_readable():
+    from deepshield.cli import format_summary
+    d = {"decision": "block", "p_fake": 0.97, "duration_s": 5.0, "reasons": [],
+         "timings_ms": {"total": 900.0},
+         "branches": {"spatial": {"logit": 3.0, "reason": None},
+                      "acoustic": {"logit": -2.0, "reason": None},
+                      "sync": {"logit": None, "reason": "no_face"}}}
+    text = format_summary(d, "clip.mp4", 0.275, 0.948)
+    assert "BLOCK" in text and "suspicious" in text and "looks real" in text and "no face found" in text

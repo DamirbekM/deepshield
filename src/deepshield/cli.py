@@ -1,6 +1,6 @@
 """Command line: analyse a file, extract branch scores, calibrate fusion, manage tokens and the audit log.
 
-    deepshield analyze clip.mp4
+    deepshield analyze clip.mp4          (readable summary; add --json for the full record)
     deepshield extract --real data/real --fake data/fake --out scores.csv
     deepshield calibrate scores.csv --out models/fusion.json
     deepshield token --sub alice --role client
@@ -22,10 +22,57 @@ from deepshield.config import Settings
 MEDIA_EXTS = {".mp4", ".mov", ".webm", ".avi", ".mkv", ".wav", ".flac"}
 
 
+DECISION_TEXT = {
+    "accept": ("ACCEPT", "looks genuine, sign-in allowed"),
+    "step_up": ("STEP-UP", "uncertain, ask for an extra check (e.g. OTP or a live call)"),
+    "block": ("BLOCK", "likely deepfake, sign-in stopped"),
+}
+BRANCH_TEXT = {"spatial": "Face (video)", "acoustic": "Voice (audio)", "sync": "Lip sync"}
+REASON_TEXT = {
+    "no_face": "no face found",
+    "no_video": "no video track",
+    "no_audio": "no audio track",
+    "silence": "audio is silent",
+    "model_unavailable": "model file missing",
+    "too_little_tracked_speech_or_flat_audio": "too little speech with a visible mouth",
+    "face_not_analysed": "the face was not checked, so the result is capped at step-up",
+    "fusion_not_calibrated": "fusion weights are not calibrated",
+}
+
+
+def _branch_line(name: str, logit, reason) -> str:
+    import math
+    label = BRANCH_TEXT.get(name, name)
+    if logit is None:
+        return f"  {label:<14} skipped ({REASON_TEXT.get(reason, reason)})"
+    p = 1.0 / (1.0 + math.exp(-max(min(logit, 50.0), -50.0)))
+    verdict = "suspicious" if p >= 0.5 else "looks real"
+    note = "  (weak signal, low weight)" if name == "sync" else ""
+    return f"  {label:<14} {verdict:<11} fake score {p:6.1%}{note}"
+
+
+def format_summary(d: dict, file: str, tau1: float, tau2: float) -> str:
+    title, meaning = DECISION_TEXT.get(d["decision"], (d["decision"].upper(), ""))
+    lines = [f"File:      {file} ({d.get('duration_s', 0):.1f} s)",
+             f"Decision:  {title} - {meaning}",
+             f"P(fake):   {d['p_fake']:.1%}  (accept below {tau1:.1%}, block from {tau2:.1%})",
+             "Branches:"]
+    for name, b in d["branches"].items():
+        lines.append(_branch_line(name, b.get("logit"), b.get("reason")))
+    for r in d.get("reasons", []):
+        lines.append(f"Note:      {REASON_TEXT.get(r, r)}")
+    lines.append(f"Time:      {d['timings_ms'].get('total', 0) / 1000:.2f} s on CPU")
+    return "\n".join(lines)
+
+
 def cmd_analyze(args) -> None:
     from deepshield.pipeline import Analyzer
-    result = Analyzer(Settings()).analyze(Path(args.file))
-    print(json.dumps(result.to_dict(), indent=2))
+    analyzer = Analyzer(Settings())
+    result = analyzer.analyze(Path(args.file)).to_dict()
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(format_summary(result, args.file, analyzer.fusion.tau1, analyzer.fusion.tau2))
 
 
 def cmd_extract(args) -> None:
@@ -129,6 +176,7 @@ def main(argv=None) -> None:
 
     p = sub.add_parser("analyze", help="analyse one media file and print the result")
     p.add_argument("file")
+    p.add_argument("--json", action="store_true", help="print the full JSON record instead of the summary")
     p.set_defaults(fn=cmd_analyze)
 
     p = sub.add_parser("extract", help="branch logits for labelled folders -> CSV")
